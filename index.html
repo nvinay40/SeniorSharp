@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Senior Sharp — Daily brain games for your parents aged 60+</title>
-<meta name="description" content="Free daily brain games for parents aged 60+. Big text, no ads, works offline, in 10 languages including Hindi, Marathi, Gujarati, Tamil, Telugu, Bengali and Kannada.">
+<meta name="description" content="Free daily brain games for parents aged 60+. Big text, no ads, works offline, in 13 languages including Hindi, Marathi, Gujarati, Tamil, Telugu, Bengali, Kannada, Punjabi and Malayalam.">
 <meta name="theme-color" content="#0D7377">
 
 <!-- Link preview for WhatsApp / Instagram / Facebook -->
@@ -38,6 +38,7 @@
     --focus: #E65100;
     --reasoning: #6A1B9A;
     --numbers: #2E7D32;
+    --agility: #C62828;
     --radius: 20px;
   }
   @media (prefers-color-scheme: dark) {
@@ -56,6 +57,7 @@
       --focus: #FF9A4D;
       --reasoning: #C17FDB;
       --numbers: #6CC070;
+      --agility: #FF8A80;
     }
   }
 
@@ -120,8 +122,13 @@
 
   /* The four-skill workout — the memorable element */
   .workout { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 32px; }
-  @media (min-width: 560px) { .workout { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 860px) { .workout { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 560px) { .workout { grid-template-columns: 1fr 1fr; } .workout .t-agility { grid-column: 1 / -1; } }
+  /* Five tiles: three across the top, two wider ones below */
+  @media (min-width: 860px) {
+    .workout { grid-template-columns: repeat(6, 1fr); }
+    .workout .tile { grid-column: span 2; }
+    .workout .tile:nth-child(n+4) { grid-column: span 3; }
+  }
   .tile {
     border-radius: var(--radius); padding: 22px 18px 20px; color: #fff;
     display: flex; flex-direction: column; justify-content: flex-start; gap: 14px;
@@ -133,6 +140,7 @@
   .t-focus { background: #E65100; }
   .t-reasoning { background: #6A1B9A; }
   .t-numbers { background: #2E7D32; }
+  .t-agility { background: #C62828; }
   .tile .count { display: block; font-size: 15px; opacity: .9; margin-top: 2px; }
   .tile .uses-label { display: block; font-size: 15px; font-weight: 700; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.35); }
   .tile .uses { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
@@ -159,6 +167,7 @@
   .d-focus { background: color-mix(in srgb, var(--focus) 16%, transparent); }
   .d-reasoning { background: color-mix(in srgb, var(--reasoning) 16%, transparent); }
   .d-numbers { background: color-mix(in srgb, var(--numbers) 16%, transparent); }
+  .d-agility { background: color-mix(in srgb, var(--agility) 16%, transparent); }
 
   .langs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding: 0; list-style: none; }
   .langs li { border: 2px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: 18px; }
@@ -247,17 +256,18 @@
   <!-- 2. What it is -->
   <section>
     <div class="wrap">
-      <h2>12 games across four everyday skills</h2>
-      <p class="lead">The games are grouped into four skills. Each card shows where that skill comes up in everyday life.</p>
-      <div class="workout" aria-label="A daily workout is four short games, one from each skill">
-        <div class="tile t-memory"><div class="emoji" aria-hidden="true">🍎</div><div><b>Memory</b><span class="count">4 games</span><span class="uses-label">The same skill you use for:</span><ul class="uses"><li>Remembering where the keys are</li><li>Recalling names and phone numbers</li><li>Keeping the shopping list in mind</li></ul></div></div>
+      <h2>15 games across five everyday skills</h2>
+      <p class="lead">The games are grouped into five skills. Each card shows where that skill comes up in everyday life.</p>
+      <div class="workout" aria-label="The five skills the games are grouped into">
+        <div class="tile t-memory"><div class="emoji" aria-hidden="true">🍎</div><div><b>Memory</b><span class="count">3 games</span><span class="uses-label">The same skill you use for:</span><ul class="uses"><li>Remembering where the keys are</li><li>Recalling names and phone numbers</li><li>Keeping the shopping list in mind</li></ul></div></div>
         <div class="tile t-focus"><div class="emoji" aria-hidden="true">🌈</div><div><b>Focus</b><span class="count">3 games</span><span class="uses-label">The same skill you use for:</span><ul class="uses"><li>Staying on one task</li><li>Following a recipe step by step</li><li>Keeping up with a conversation in a busy room</li></ul></div></div>
         <div class="tile t-reasoning"><div class="emoji" aria-hidden="true">🌸</div><div><b>Reasoning</b><span class="count">3 games</span><span class="uses-label">The same skill you use for:</span><ul class="uses"><li>Spotting what doesn’t fit</li><li>Noticing a wrong amount on a bill</li><li>Thinking twice about a suspicious message</li></ul></div></div>
-        <div class="tile t-numbers"><div class="emoji" aria-hidden="true">🔢</div><div><b>Numbers</b><span class="count">2 games</span><span class="uses-label">The same skill you use for:</span><ul class="uses"><li>Quick maths at the vegetable shop</li><li>Counting change</li><li>Checking the electricity bill</li></ul></div></div>
-        <p class="workout-cap">Each day’s workout is four short games, one from each skill.</p>
+        <div class="tile t-numbers"><div class="emoji" aria-hidden="true">🔢</div><div><b>Numbers</b><span class="count">3 games</span><span class="uses-label">The same skill you use for:</span><ul class="uses"><li>Quick maths at the vegetable shop</li><li>Counting change</li><li>Checking the electricity bill</li></ul></div></div>
+        <div class="tile t-agility"><div class="emoji" aria-hidden="true">⚡</div><div><b>Agility</b><span class="count">3 games</span><span class="uses-label">The same skill you use for:</span><ul class="uses"><li>Catching something before it falls</li><li>Reacting quickly when crossing the road</li><li>Answering the phone while opening the door</li></ul></div></div>
+        <p class="workout-cap">Every day mixes short games from across the five skills.</p>
       </div>
 
-      <h3 style="margin-top:48px">Available in 10 languages</h3>
+      <h3 style="margin-top:48px">Available in 13 languages</h3>
       <ul class="langs">
         <li lang="en">English</li>
         <li lang="hi">हिन्दी</li>
@@ -267,8 +277,11 @@
         <li lang="te">తెలుగు</li>
         <li lang="bn">বাংলা</li>
         <li lang="kn">ಕನ್ನಡ</li>
+        <li lang="pa">ਪੰਜਾਬੀ</li>
+        <li lang="ml">മലയാളം</li>
         <li lang="es">Español</li>
         <li lang="fr">Français</li>
+        <li lang="pt">Português</li>
       </ul>
     </div>
   </section>
@@ -331,7 +344,7 @@
         </details>
         <details>
           <summary>Which languages does it support?</summary>
-          <p>English, Hindi, Marathi, Gujarati, Tamil, Telugu, Bengali, Kannada, Spanish and French.</p>
+          <p>English, Hindi, Marathi, Gujarati, Tamil, Telugu, Bengali, Kannada, Punjabi, Malayalam, Spanish, French and Portuguese.</p>
         </details>
         <details>
           <summary>Is there an iPhone version?</summary>
